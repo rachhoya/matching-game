@@ -1,6 +1,7 @@
 from turtle import Screen
 
 import pygame
+
 pygame.init()
 
 WIDTH=800
@@ -27,6 +28,24 @@ while True:
         text=font.render("subway surfers",True,"black")
         screen.blit(text,(400,140))
         text1=font.render("candy crush",True,"black")
+        screen.blit(text1,(400,290))
+        text2=font.render("temple run",True,"black")
+        screen.blit(text2,(400,430))
+        text3=font.render("ludo",True,"black")
+        screen.blit(text3,(400,590))
+
+        if event.type==pygame.MOUSEBUTTONDOWN:
+            pos=pygame.mouse.get_pos()
+            pygame.draw.circle(screen,"black",pos,10,0)
+        
+        elif event.type==pygame.MOUSEBUTTONUP:
+            pos2=pygame.mouse.get_pos()
+            if pos:
+                pygame.draw.line(screen,"black",pos,pos2,5)
+                pygame.draw.circle(screen,"black",pos,10,0)
+            
+
+            pygame.display.update()
 
 
 
